@@ -1,21 +1,21 @@
 <?php
 
 $s_plugin_ToDoLists_name = 'To-do lists';
-$s_plugin_ToDoLists_description = 'Adds the ability to create to-do lists.';
-$s_plugin_ToDoLists_configuration = 'Configuration';
+$s_plugin_ToDoLists_description = 'Přidává možnost vytvářet seznamy úkolů v rámci ticketu.';
+$s_plugin_ToDoLists_configuration = 'Konfigurace';
 
-$s_plugin_ToDoLists_manage_threshold = 'Manage';
-$s_plugin_ToDoLists_manage_threshold_desc = 'Create and manage own tasks';
-$s_plugin_ToDoLists_view_threshold = 'View';
-$s_plugin_ToDoLists_view_threshold_desc = 'View tasks created by others';
+$s_plugin_ToDoLists_manage_threshold = 'Správa';
+$s_plugin_ToDoLists_manage_threshold_desc = 'Vytváření a správa svých úkolů';
+$s_plugin_ToDoLists_view_threshold = 'Čtení';
+$s_plugin_ToDoLists_view_threshold_desc = 'Čtení úkolů vytvořených ostatními';
 
-$s_plugin_ToDoLists_things_to_do = 'Things to do';
-$s_plugin_ToDoLists_add = 'Add';
-$s_plugin_ToDoLists_add_new_task = 'Add new task';
-$s_plugin_ToDoLists_edit_task = 'Edit task';
-$s_plugin_ToDoLists_enter_new_description = 'Enter a new description for the task (max 120 chars):';
-$s_plugin_ToDoLists_delete_task = 'Remove task';
-$s_plugin_ToDoLists_confirm_deletion = 'Are you sure you want to remove unfinished task?';
+$s_plugin_ToDoLists_things_to_do = 'Úkoly';
+$s_plugin_ToDoLists_add = 'Přidat';
+$s_plugin_ToDoLists_add_new_task = 'Přidat úkol';
+$s_plugin_ToDoLists_edit_task = 'Upravit úkol';
+$s_plugin_ToDoLists_enter_new_description = 'Zadejte nový popis úkolu (max 120 znaků):';
+$s_plugin_ToDoLists_delete_task = 'Smazat úkol';
+$s_plugin_ToDoLists_confirm_deletion = 'Opravdu chcete smazat nedokončený úkol?';
 
-$s_plugin_ToDoLists_task_created = 'Task created';
-$s_plugin_ToDoLists_task_updated = 'Task updated';
+$s_plugin_ToDoLists_task_created = 'Úkol byl vytvořen';
+$s_plugin_ToDoLists_task_updated = 'Úkol byl upraven';
