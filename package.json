@@ -1,0 +1,10 @@
+{
+  "name": "@andrzejkupczyk/mantisbt-todolists",
+  "private": true,
+  "scripts": {
+    "build": "esbuild files/todolists.js --minify --target=es2018 --outfile=files/todolists.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
