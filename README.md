@@ -36,4 +36,4 @@ you can follow these steps:
 ## Translations
 
 Currently supported languages are:
-🇩🇪 🇪🇸 🇫🇷 🇬🇧 🇵🇱 🇷🇺
+🇨🇿 🇩🇪 🇪🇸 🇫🇷 🇬🇧 🇵🇱 🇷🇺
