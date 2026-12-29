@@ -25,13 +25,12 @@ to install the plugin in the `plugins/ToDoLists` directory:
 
 `composer require webgarden/mantisbt-todolists`
 
-### Old school alternative
+### Without Composer
 
-If you prefer to avoid modifying the original MantisBT `composer.json` file,
-you can follow these steps:
-- download or clone the repository and place it under the MantisBT plugins folder
-- rename the folder to ToDoLists
-- cd into plugin's folder and run `composer install --no-dev`
+- download the source code of the [latest release](https://github.com/andrzejkupczyk/mantisbt-todolists/releases/latest)
+- unpack it into the MantisBT `plugins` folder
+- rename the folder to `ToDoLists`
+- install the plugin in MantisBT: _Manage_ → _Manage Plugins_
 
 ## Functionality
 

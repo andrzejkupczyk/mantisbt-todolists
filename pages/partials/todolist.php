@@ -18,7 +18,7 @@ if (!access_has_bug_level((int) plugin_config_get('view_threshold'), $bugId)) {
   <td colspan="3">
       <?php if ($canManage): ?>
         <form
-          hx-post="<?= plugin_api_url('tasks') ?>"
+          hx-post="<?= $apiUrl ?>"
           hx-vals='{"bug_id": <?= $bugId ?>}'
         >
             <textarea

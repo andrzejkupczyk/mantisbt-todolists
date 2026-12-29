@@ -10,7 +10,7 @@ if (!empty($tasks)): ?>
             <span
               class="description"
                 <?php if ($canManage): ?>
-                  hx-post="<?= plugin_api_url('tasks') ?>"
+                  hx-post="<?= $apiUrl ?>"
                   hx-headers='{"x-http-method-override": "put"}'
                   hx-vals='<?= htmlspecialchars(json_encode(['id' => $task['id'], 'finished' => !$task['finished']]), ENT_QUOTES) ?>'
                 <?php endif ?>
@@ -23,7 +23,7 @@ if (!empty($tasks)): ?>
                   href
                   class="edit"
                   title="<?= plugin_lang_get('edit_task') ?>"
-                  hx-post="<?= plugin_api_url('tasks') ?>"
+                  hx-post="<?= $apiUrl ?>"
                   hx-headers='{"x-http-method-override": "put"}'
                   hx-vals='<?= htmlspecialchars(json_encode(['id' => $task['id']]), ENT_QUOTES) ?>'
                   data-description="<?= htmlspecialchars($task['description'], ENT_QUOTES) ?>"
@@ -34,7 +34,7 @@ if (!empty($tasks)): ?>
                 <a
                   href
                   title="<?= plugin_lang_get('delete_task') ?>"
-                  hx-post="<?= plugin_api_url('tasks') ?>"
+                  hx-post="<?= $apiUrl ?>"
                   hx-headers='{"x-http-method-override": "delete"}'
                   hx-vals='<?= htmlspecialchars(json_encode(['id' => $task['id']]), ENT_QUOTES) ?>'
                     <?php if (!$task['finished']): ?>

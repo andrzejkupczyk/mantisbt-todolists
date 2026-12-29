@@ -3,17 +3,18 @@
 declare(strict_types=1);
 
 use Slim\App;
-use WebGarden\Termite\TermitePlugin;
 use WebGarden\ToDoLists\Database\TasksRepository;
 use WebGarden\ToDoLists\Http\Controller;
 
-if (file_exists(__DIR__ . '/vendor/autoload.php')) {
-    require_once __DIR__ . '/vendor/autoload.php';
-} else {
-    require_once __DIR__ . '/../../vendor/autoload.php';
-}
+spl_autoload_register(static function (string $class) {
+    $prefix = 'WebGarden\\ToDoLists\\';
 
-class ToDoListsPlugin extends TermitePlugin
+    if (strpos($class, $prefix) === 0) {
+        require __DIR__ . '/src/' . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
+    }
+});
+
+class ToDoListsPlugin extends MantisPlugin
 {
     const VERSION = '4.0.1';
 
@@ -29,8 +30,9 @@ class ToDoListsPlugin extends TermitePlugin
 
     public function register()
     {
-        parent::register();
-
+        $this->name = plugin_lang_get_defaulted('name', 'To-do lists');
+        $this->description = plugin_lang_get_defaulted('description', '');
+        $this->requires = ['MantisCore' => '2.25.0'];
         $this->page = 'config';
         $this->version = self::VERSION;
 
@@ -122,6 +124,7 @@ class ToDoListsPlugin extends TermitePlugin
     public function displayTasks(string $event, int $bugId)
     {
         $tasks = $this->tasks->findByBug($bugId);
+        $apiUrl = helper_mantis_url('api/rest' . plugin_route_group() . '/tasks');
         $canManage = access_has_bug_level((int) plugin_config_get('manage_threshold'), $bugId);
 
         if ($event === 'EVENT_VIEW_BUG_DETAILS') {
