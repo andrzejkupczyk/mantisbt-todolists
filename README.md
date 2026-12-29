@@ -7,6 +7,16 @@
 To-do lists plugin for [Mantis Bug Tracker](https://www.mantisbt.org/). 
 Allows users to manage to-do tasks within a bug report. If you find this plugin useful, feel free to try [my other plugins](https://github.com/search?q=user%3Aandrzejkupczyk+topic%3Amantisbt-plugin) as well.
 
+## Support
+
+This plugin is free and maintained in my spare time:
+
+- bug fixes are provided on a best-effort basis,
+- new features and priority support are available as paid work – [email me](mailto:kontakt@andrzejkupczyk.pl).
+
+If the plugin saves you or your team some time, please consider
+[sponsoring me on GitHub](https://github.com/sponsors/andrzejkupczyk). ☕
+
 ## Installation
 
 MantisBT To-Do Lists plugin is packaged with [Composer](https://getcomposer.org/)
