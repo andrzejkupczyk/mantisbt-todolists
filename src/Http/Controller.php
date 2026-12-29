@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace WebGarden\ToDoLists\Http;
 
 use Slim\Http\Request;
+use Slim\Http\Response;
 use WebGarden\ToDoLists\Database\TasksRepository;
 
 class Controller
@@ -14,60 +15,98 @@ class Controller
      */
     protected $tasks;
 
-    public function __construct(TasksRepository $repository = null)
+    public function __construct(?TasksRepository $repository = null)
     {
         $this->tasks = $repository ?: new TasksRepository();
     }
 
-    /**
-     * @return void
-     */
-    public function create(Request $request)
+    public function create(Request $request, Response $response): Response
     {
-        $bugId = $request->getParam('bug_id');
-        $descriptions = array_filter(explode(PHP_EOL, $request->getParam('description')));
+        $bugId = (int) $request->getParam('bug_id');
 
-        foreach ($descriptions as $description) {
+        if (!$this->authorize($bugId)) {
+            return $response->withStatus(403);
+        }
+
+        $descriptions = preg_split('/\R/u', (string) $request->getParam('description'));
+
+        foreach (array_filter(array_map('trim', $descriptions ?: []), function (string $description) {
+            return $description !== '';
+        }) as $description) {
             $this->tasks->insert([
                 'bug_id' => $bugId,
                 'description' => $description,
             ]);
         }
 
-        $this->dispatchRequestHandled($request);
+        return $this->dispatchRequestHandled($bugId, $response);
     }
 
-    /**
-     * @return void
-     */
-    public function update(Request $request)
+    public function update(Request $request, Response $response): Response
     {
-        $parameters = $request->getParams(['id', 'bug_id', 'finished', 'description']);
+        $task = $this->tasks->findById((int) $request->getParam('id'));
 
-        if ($request->hasHeader('hx-prompt')) {
-            $parameters['description'] = $request->getHeaderLine('hx-prompt');
+        if ($task === null) {
+            return $response->withStatus(404);
         }
 
-        $this->tasks->update($parameters);
+        if (!$this->authorize($task['bug_id'])) {
+            return $response->withStatus(403);
+        }
 
-        $this->dispatchRequestHandled($request);
+        $this->tasks->update([
+            'id' => $task['id'],
+            'description' => $request->getParam('description', $task['description']),
+            'finished' => $request->getParam('finished', $task['finished']),
+        ]);
+
+        return $this->dispatchRequestHandled($task['bug_id'], $response);
+    }
+
+    public function delete(Request $request, Response $response): Response
+    {
+        $task = $this->tasks->findById((int) $request->getParam('id'));
+
+        if ($task === null) {
+            return $response->withStatus(404);
+        }
+
+        if (!$this->authorize($task['bug_id'])) {
+            return $response->withStatus(403);
+        }
+
+        $this->tasks->delete((string) $task['id']);
+
+        return $this->dispatchRequestHandled($task['bug_id'], $response);
     }
 
     /**
-     * @return void
+     * Checks whether the current user may view and manage tasks of the given issue.
+     * Also switches to the issue's project, so that its configuration applies.
      */
-    public function delete(Request $request)
+    private function authorize(int $bugId): bool
     {
-        $this->tasks->delete($request->getParam('id'));
+        global $g_project_override;
 
-        $this->dispatchRequestHandled($request);
+        if (!bug_exists($bugId)) {
+            return false;
+        }
+
+        $g_project_override = (int) bug_get_field($bugId, 'project_id');
+
+        plugin_push_current('ToDoLists');
+        $viewThreshold = (int) plugin_config_get('view_threshold');
+        $manageThreshold = (int) plugin_config_get('manage_threshold');
+        plugin_pop_current();
+
+        return access_has_bug_level($viewThreshold, $bugId)
+            && access_has_bug_level($manageThreshold, $bugId);
     }
 
-    /**
-     * @return void
-     */
-    private function dispatchRequestHandled(Request $request)
+    private function dispatchRequestHandled(int $bugId, Response $response): Response
     {
-        event_signal('EVENT_TODOLISTS_REQUEST_HANDLED', $request->getParam('bug_id'));
+        event_signal('EVENT_TODOLISTS_REQUEST_HANDLED', $bugId);
+
+        return $response;
     }
 }

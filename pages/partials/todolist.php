@@ -1,5 +1,5 @@
 <?php declare(strict_types=1);
-if (!access_has_project_level(plugin_config_get('view_threshold'))) {
+if (!access_has_bug_level((int) plugin_config_get('view_threshold'), $bugId)) {
     return;
 }
 ?>

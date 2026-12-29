@@ -36,13 +36,13 @@ class ToDoListsPlugin extends TermitePlugin
 
         $this->author = 'Andrzej Kupczyk';
         $this->contact = 'kontakt@andrzejkupczyk.pl';
-        $this->url = 'https://github.com/andrzejkupczyk/mantis-todolists';
+        $this->url = 'https://github.com/andrzejkupczyk/mantisbt-todolists';
     }
 
     public function init()
     {
-        $this->controller = new Controller();
         $this->tasks = new TasksRepository();
+        $this->controller = new Controller($this->tasks);
     }
 
     public function config(): array
@@ -122,7 +122,7 @@ class ToDoListsPlugin extends TermitePlugin
     public function displayTasks(string $event, int $bugId)
     {
         $tasks = $this->tasks->findByBug($bugId);
-        $canManage = $this->canManage();
+        $canManage = access_has_bug_level((int) plugin_config_get('manage_threshold'), $bugId);
 
         if ($event === 'EVENT_VIEW_BUG_DETAILS') {
             include_once 'pages/partials/todolist.php';
@@ -161,10 +161,6 @@ class ToDoListsPlugin extends TermitePlugin
      */
     public function routes(string $event, array $payload)
     {
-        if (!$this->canManage()) {
-            return;
-        }
-
         $plugin = $this;
 
         $payload['app']->group(plugin_route_group(), function (App $app) use ($plugin) {
@@ -172,10 +168,5 @@ class ToDoListsPlugin extends TermitePlugin
             $app->put('/tasks', [$plugin->controller, 'update']);
             $app->delete('/tasks', [$plugin->controller, 'delete']);
         });
-    }
-
-    private function canManage(): bool
-    {
-        return access_has_project_level((int) plugin_config_get('manage_threshold'));
     }
 }

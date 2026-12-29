@@ -102,9 +102,9 @@ class TasksRepository
         $query = "UPDATE $this->table SET description = " . db_param() . ', finished = ' . db_param() . ' WHERE id = ' . db_param();
         db_query($query, [$input['description'], (int) $input['finished'], $input['id']]);
 
-        $task = $this->findById((int) $input['id']);
-
         if (db_affected_rows()) {
+            $task = $this->findById((int) $input['id']);
+
             event_signal('EVENT_TODOLISTS_TASK_UPDATED', [$task]);
         }
     }
